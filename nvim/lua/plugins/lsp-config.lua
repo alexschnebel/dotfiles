@@ -19,10 +19,50 @@ return {
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
       local lspconfig = require("lspconfig")
+      
+      -- Lua
       lspconfig.lua_ls.setup({
         capabilities = capabilities,
       })
+      
+      -- TypeScript/JavaScript
       lspconfig.ts_ls.setup({
+        capabilities = capabilities,
+      })
+      
+      -- Tailwind CSS
+      lspconfig.tailwindcss.setup({
+        capabilities = capabilities,
+      })
+      
+      -- CSS
+      lspconfig.cssls.setup({
+        capabilities = capabilities,
+      })
+      
+      -- HTML
+      lspconfig.html.setup({
+        capabilities = capabilities,
+      })
+      
+      -- Emmet
+      lspconfig.emmet_ls.setup({
+        capabilities = capabilities,
+        filetypes = { "html", "css", "scss", "javascript", "javascriptreact", "typescript", "typescriptreact" },
+      })
+      
+      -- JSON
+      lspconfig.jsonls.setup({
+        capabilities = capabilities,
+      })
+      
+      -- YAML
+      lspconfig.yamlls.setup({
+        capabilities = capabilities,
+      })
+      
+      -- Docker
+      lspconfig.dockerls.setup({
         capabilities = capabilities,
       })
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
